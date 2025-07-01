@@ -30,7 +30,8 @@ Endpoint: /wp-json/bdpwr/v1/reset-password
 
 ## Example Requests (jQuery)
 Reset Password
-```$.ajax({
+```
+$.ajax({
   url: '/wp-json/bdpwr/v1/reset-password',
   method: 'POST',
   data: {
@@ -42,10 +43,12 @@ Reset Password
   error: function( response ) {
     console.log( response );
   },
-});```
+});
+```
 
 ## Set New Password
-`$.ajax({
+```
+$.ajax({
   url: '/wp-json/bdpwr/v1/set-password',
   method: 'POST',
   data: {
@@ -59,10 +62,12 @@ Reset Password
   error: function( response ) {
     console.log( response );
   },
-});`
+});
+```
 
 ## Validate Code
-`$.ajax({
+```
+$.ajax({
   url: '/wp-json/bdpwr/v1/validate-code',
   method: 'POST',
   data: {
@@ -75,7 +80,8 @@ Reset Password
   error: function( response ) {
     console.log( response );
   },
-});`
+});
+```
 
 ## Example Success Responses (JSON)
 Reset Password
