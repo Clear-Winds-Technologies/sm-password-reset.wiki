@@ -85,100 +85,129 @@ $.ajax({
 
 ## Example Success Responses (JSON)
 Reset Password
-`{
+```
+{
     "data": {
         "status": 200
     },
     "message": "A password reset email has been sent to your email address."
-}`
+}
+```
 Set New Password
-`{
+```
+{
     "data": {
         "status": 200
     },
     "message": "Password reset successfully."
-}`
+}
+```
 Validate Code
-`{
+```
+{
     "data": {
         "status": 200
     },
     "message": "The code supplied is valid."
-}`
+}
+```
 
 ## Example Error Responses (JSON)
 Reset Password
-`{
+```
+{
     "code": "bad_email",
     "message": "No user found with this email address.",
     "data": {
         "status": 500
     }
-}`
+}
+```
 
 Set New Password
-`{
+```
+{
     "code": "bad_request",
     "message": "You must request a password reset code before you try to set a new password.",
     "data": {
         "status": 500
     }
-}`
+}
+```
 
 Validate Code
-`{
+```
+{
     "code": "bad_request",
     "message": "The reset code provided is not valid.",
     "data": {
         "status": 500
     }
-}`
+}
+```
 
 ## Filters
 A number of WordPress filters have been added to help customise the process, please feel free to request additional filters or submit a pull request with any that you required.
 
 Filter the length of the code
-`add_filter( 'bdpwr_code_length' , function( $length ) {
+```
+add_filter( 'bdpwr_code_length' , function( $length ) {
   return 4;
-}, 10 , 1 );`
+}, 10 , 1 );
+```
 
 Filter Expiration Time
-`add_filter( 'bdpwr_code_expiration_seconds' , function( $seconds ) {
+```
+add_filter( 'bdpwr_code_expiration_seconds' , function( $seconds ) {
   return 900;
-}, 10 , 1 );`
+}, 10 , 1 );
+```
 
 Filter the date format used by the plugin to display expiration times
-`add_filter( 'bdpwd_date_format' , function( $format ) {
+```
+add_filter( 'bdpwd_date_format' , function( $format ) {
   return 'H:i';
-}, 10 , 1 );`
+}, 10 , 1 );
+```
 
 Filter the reset email subject
-`add_filter( 'bdpwr_code_email_subject' , function( $subject ) {
+```
+add_filter( 'bdpwr_code_email_subject' , function( $subject ) {
   return 'Password Reset';
-}, 10 , 1 );`
+}, 10 , 1 );
+```
 
 Filter the email content
-`add_filter( 'bdpwr_code_email_text' , function( $text , $email , $code , $expiry ) {
+```
+add_filter( 'bdpwr_code_email_text' , function( $text , $email , $code , $expiry ) {
   return $text;
-}, 10 , 4 );`
+}, 10 , 4 );
+```
 
 Filter maximum attempts allowed to use a reset code, default is 3, -1 for unlimmited
-`add_filter( 'bdpwr_max_attempts' , function( $attempts ) {
+```
+add_filter( 'bdpwr_max_attempts' , function( $attempts ) {
   return 3;
-}, 10 , 4 );`
+}, 10 , 4 );
+```
 
 Filter whether to include upper and lowercase letters in the code as well as numbers, default is false
-`add_filter( 'bdpwr_include_letters' , function( $include ) {
+```
+add_filter( 'bdpwr_include_letters' , function( $include ) {
   return false;
-}, 10 , 4 );`
+}, 10 , 4 );
+```
 
 Filter the characters to be used when generating a code, you can use any string you want, default is 0123456789
-`add_filter( 'bdpwr_selection_string' , function( $string ) {
+```
+add_filter( 'bdpwr_selection_string' , function( $string ) {
   return '0123456789';
-}, 10 , 4 );`
+}, 10 , 4 );
+```
 
 Filter the WP roles allowed to reset their password with this plugin, default is any, example below shows removing administrators
-`add_filter( 'bdpwr_allowed_roles' , function( $roles ) {
+```
+add_filter( 'bdpwr_allowed_roles' , function( $roles ) {
 
   $key = array_search( 'administrator' , $roles );
 
@@ -188,9 +217,12 @@ Filter the WP roles allowed to reset their password with this plugin, default is
 
   return $roles;
 
-}, 10 , 1 );`
+}, 10 , 1 );
+```
 
 Filter to add custom namespace for REST API
-`add_filter( 'bdpwr_route_namespace' , function( $route_namespace ) {
+```
+add_filter( 'bdpwr_route_namespace' , function( $route_namespace ) {
   return 'xyz/v1';
-}, 10 , 1 );`
+}, 10 , 1 );
+```
